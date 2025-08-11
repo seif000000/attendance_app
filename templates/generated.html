@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Guest Registered</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <div class="generated-container">
+        <h1>🎉 Guest Registered</h1>
+        <p><strong>Name:</strong> {{ name }}</p>
+        <p><strong>PIN:</strong> {{ pin }}</p>
+        <p><strong>Link:</strong> <a href="{{ link }}">{{ link }}</a></p>
+        <img src="/{{ qr_path }}" alt="QR Code">
+    </div>
+</body>
+</html>

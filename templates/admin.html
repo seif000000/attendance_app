@@ -1,29 +1,27 @@
-
-
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <title>لوحة تحكم الأدمن</title>
+    <title>Admin Dashboard</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 <div class="container card">
-    <h2>قائمة الحضور</h2>
+    <h2>Attendance List</h2>
 
-    <form method="GET" class="form-row">
-        <input type="text" name="name" placeholder="بحث بالاسم" value="{{ name_filter }}">
+    <form method="GET" class="form-row" action="{{ url_for('admin') }}">
+        <input type="text" name="name" placeholder="Search by name" value="{{ name_filter }}">
         <input type="date" name="date" value="{{ date_filter }}">
-        <button type="submit">بحث</button>
-        <a href="{{ url_for('admin') }}" class="btn secondary">مسح الفلاتر</a>
+        <button type="submit">Search</button>
+        <a href="{{ url_for('admin') }}" class="btn secondary" style="margin-left: 12px;">Clear filters</a>
     </form>
 
     {% if data %}
         <table class="table">
             <thead>
                 <tr>
-                    <th>الاسم</th>
-                    <th>تواريخ الحضور</th>
+                    <th>Name</th>
+                    <th>Attendance Dates</th>
                 </tr>
             </thead>
             <tbody>
@@ -42,8 +40,9 @@
             </tbody>
         </table>
     {% else %}
-        <p>لا توجد سجلات مطابقة.</p>
+        <p>No matching records found.</p>
     {% endif %}
 </div>
 </body>
 </html>
+

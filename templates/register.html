@@ -1,19 +1,19 @@
-
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8" />
-    <title>تسجيل حضور {{ guest.name }}</title>
+    <title>Attendance registration{{ guest.name }}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-<div class="container card">
-    <h2>تسجيل الحضور لـ {{ guest.name }}</h2>
+<div class="container">
+    <h2>Attendance registration for{{ guest.name }}</h2>
+
     <form method="POST">
-        <input type="password" name="pin" placeholder="أدخل الـ PIN" required>
-        <button type="submit">تأكيد الحضور</button>
+        <input type="password" name="pin" placeholder="Enter the PIN" required>
+        <button type="submit">Confirm attendance</button>
     </form>
+
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         {% for category, message in messages %}
